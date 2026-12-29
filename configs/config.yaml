@@ -1,0 +1,60 @@
+project:
+  seed: 42
+  output_dir: results
+  checkpoint_dir: checkpoints
+
+data:
+  dataset: ELPV
+  root: data/raw/ELPV
+  labels_file: labels.csv
+  image_size: 224
+  train_fraction: 0.80
+  val_fraction: 0.10
+  test_fraction: 0.10
+  num_workers: 2
+  undersample: true
+  max_class_difference: 450
+
+model:
+  name: densenet169
+  pretrained: true
+  attention_filters: 32
+  attention_hidden_size: 1024
+  dropout: 0.4
+  l1_weight: 0.0001
+  l2_weight: 0.001
+  binary_output: sigmoid
+
+training:
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  effective_batch_size: 32
+  epochs: 50
+  warmup_epochs: 10
+  unfrozen_fraction: 0.85
+  learning_rate: 0.000045
+  rmsprop_rho: 0.9
+  rmsprop_momentum: 0.9
+  mixed_precision: true
+  early_stopping:
+    enabled: true
+    patience: 8
+  lr_scheduler:
+    enabled: true
+    patience: 3
+    factor: 0.5
+
+development:
+  epochs: 8
+  batch_size: 8
+  gradient_accumulation_steps: 1
+  max_samples: null
+  mixed_precision: true
+  num_workers: 2
+
+robustness:
+  gaussian_noise_sigmas: [0.0, 0.01, 0.05, 0.10]
+  gaussian_blur_sigmas: [0.0, 0.5, 1.0, 1.5, 2.0]
+  brightness_deltas: [0.0, 0.1, 0.2, 0.3, 0.4]
+  contrast_deltas: [0.0, 0.1, 0.2, 0.3, 0.4]
+

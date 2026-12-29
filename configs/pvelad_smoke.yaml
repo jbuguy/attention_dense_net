@@ -1,0 +1,52 @@
+project:
+  seed: 42
+  output_dir: results/pvelad_smoke
+  checkpoint_dir: checkpoints/pvelad_smoke
+
+data:
+  dataset: PVELAD
+  root: data/raw/ELPV
+  pvelad_root: data/raw/solar_cell_EL_image/solar_cell_EL_image/PVELAD/EL2021
+  split_file: data/splits/pvelad.json
+  image_size: 224
+  train_fraction: 0.80
+  val_fraction: 0.10
+  test_fraction: 0.10
+  num_workers: 2
+  undersample: true
+  max_class_difference: 450
+
+model:
+  name: densenet169
+  pretrained: true
+  attention_filters: 32
+  attention_hidden_size: 1024
+  dropout: 0.4
+  l1_weight: 0.0001
+  l2_weight: 0.001
+  binary_output: sigmoid
+
+training:
+  batch_size: 4
+  gradient_accumulation_steps: 1
+  effective_batch_size: 4
+  epochs: 2
+  warmup_epochs: 1
+  unfrozen_fraction: 0.85
+  learning_rate: 0.000045
+  rmsprop_rho: 0.9
+  rmsprop_momentum: 0.9
+  mixed_precision: true
+  early_stopping:
+    enabled: false
+    patience: 3
+  lr_scheduler:
+    enabled: false
+    patience: 2
+    factor: 0.5
+
+robustness:
+  gaussian_noise_sigmas: [0.0, 0.01, 0.05, 0.10]
+  gaussian_blur_sigmas: [0.0, 0.5, 1.0]
+  brightness_deltas: [0.0, 0.1, 0.2, 0.3, 0.4]
+  contrast_deltas: [0.0, 0.1, 0.2, 0.3, 0.4]
