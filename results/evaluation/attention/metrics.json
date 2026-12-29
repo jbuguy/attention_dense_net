@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.7376425855513308,
+  "macro_precision": 0.7881110543348663,
+  "macro_recall": 0.7000354777672658,
+  "macro_f1": 0.6992193327034957,
+  "roc_auc": 0.8083904919583728,
+  "inference_ms_per_image": 4.734487447574215,
+  "inference_warmup_batches": 3,
+  "checkpoint_epoch": 7,
+  "parameter_count": 12732353
+}

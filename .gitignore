@@ -2,9 +2,16 @@
 __pycache__/
 .pytest_cache/
 checkpoints/
-results/
-data/
+data/*
 *.pyc
 *.pyo
 *.log
+
+# Keep reproducibility manifests and generated evaluation artifacts in Git.
+# Raw datasets and model weights remain local because they are too large for
+# normal repository storage.
+!data/splits/
+!data/splits/*.json
+!results/
+!results/**
 

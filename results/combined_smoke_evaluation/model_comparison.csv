@@ -1,0 +1,2 @@
+model,accuracy,macro_precision,macro_recall,macro_f1,roc_auc,inference_ms_per_image,inference_warmup_batches,checkpoint_epoch,parameter_count
+attention,0.27705627705627706,0.14238042269187987,0.4555160142348754,0.21694915254237288,0.4405402002401997,4.8581042762810265,3,1,12732353

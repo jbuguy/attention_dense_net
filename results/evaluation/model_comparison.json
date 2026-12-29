@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "accuracy": 0.7414448669201521,
+    "macro_precision": 0.7379902529589232,
+    "macro_recall": 0.7425496688741722,
+    "macro_f1": 0.7386908240794856,
+    "roc_auc": 0.8525603122043519,
+    "inference_ms_per_image": 4.619626359857968,
+    "inference_warmup_batches": 3,
+    "checkpoint_epoch": 8,
+    "parameter_count": 12486145
+  },
+  "attention": {
+    "accuracy": 0.7376425855513308,
+    "macro_precision": 0.7881110543348663,
+    "macro_recall": 0.7000354777672658,
+    "macro_f1": 0.6992193327034957,
+    "roc_auc": 0.8083904919583728,
+    "inference_ms_per_image": 4.734487447574215,
+    "inference_warmup_batches": 3,
+    "checkpoint_epoch": 7,
+    "parameter_count": 12732353
+  }
+}
